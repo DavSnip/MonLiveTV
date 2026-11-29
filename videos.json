@@ -734,18 +734,28 @@
       { "label": "Source SD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131044.m3u8" }
     ]
   },
-  {
+ {
     "title": "TF1",
     "category": "Généraliste",
     "icon": "icones/tf1.png",
     "description": "Chaîne généraliste en direct.",
     "sources": [
+      { "label": "Source UHD", "url": "http://016783.me/live/qMhP6682/N4RS2853/1149251.m3u8" },
+      { "label": "Source UHD", "url": "http://016783.me/live/qMhP6682/N4RS2853/1149250.m3u8" },
+      { "label": "Source FHD", "url": "http://longsat.xyz/live/anasaboulkacem1/ancien44444/2281.m3u8" },
+      { "label": "Source FHD", "url": "http://016783.me/live/qMhP6682/N4RS2853/820880.m3u8" },
       { "label": "Source FHD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/1724786.m3u8" },
       { "label": "Source FHD DNS", "url": "http://kmx-entry.com/live/HDTGMU/9RQ3AG/936753.m3u8" },
+      { "label": "Source HD", "url": "http://iptv1.kavkom.tv:8000/live/PXbS9iEYJa/CosTu6VGMy/18238.m3u8" },
+      { "label": "Source HD", "url": "http://016783.me/live/qMhP6682/N4RS2853/831997.m3u8" },
       { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/649231.m3u8" },
       { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/130803.m3u8" },
       { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131033.m3u8" },
-      { "label": "Source SD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131034.m3u8" }
+      { "label": "Source HD DNS", "url": "http://kmx-entry.com/live/HDTGMU/9RQ3AG/936754.m3u8" },
+      { "label": "Source SD", "url": "http://longsat.xyz/live/anasaboulkacem1/ancien44444/187033.m3u8" },
+      { "label": "Source SD", "url": "http://016783.me/live/qMhP6682/N4RS2853/831935.m3u8" },
+      { "label": "Source SD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131034.m3u8" },
+      { "label": "Source SD DNS", "url": "http://kmx-entry.com/live/HDTGMU/9RQ3AG/936755.m3u8" }
     ]
   },
   {
