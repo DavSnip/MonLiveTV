@@ -741,6 +741,7 @@
     "description": "Chaîne généraliste en direct.",
     "sources": [
       { "label": "Source FHD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/1724786.m3u8" },
+      { "label": "Source FHD DNS", "url": "http://kmx-entry.com/live/HDTGMU/9RQ3AG/936753.m3u8" },
       { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/649231.m3u8" },
       { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/130803.m3u8" },
       { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131033.m3u8" },
