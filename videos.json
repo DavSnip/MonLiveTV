@@ -811,8 +811,13 @@
     "description": "Chaîne jeunesse en direct.",
     "sources": [
       { "label": "Source FHD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/130994.m3u8" },
+      { "label": "Source FHD DNS", "url": "http://kmx-entry.com/live/HDTGMU/9RQ3AG/941712.m3u8" },
+      { "label": "Source HD", "url": "http://firstaru.pro:8080/live/Martinjac2025/Jacmartin2025/3286.m3u8" },
       { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131323.m3u8" },
-      { "label": "Source SD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131324.m3u8" }
+      { "label": "Source HD DNS", "url": "http://kmx-entry.com/live/HDTGMU/9RQ3AG/941713.m3u8" },
+      { "label": "Source SD", "url": "http://016783.me/live/qMhP6682/N4RS2853/832168.m3u8" },
+      { "label": "Source SD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131324.m3u8" },
+      { "label": "Source SD DNS", "url": "http://kmx-entry.com/live/HDTGMU/9RQ3AG/941714.m3u8" }
     ]
   },
   {
