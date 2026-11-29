@@ -1110,16 +1110,26 @@
       { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/1441905.m3u8" }
     ]
   },
-  {
+ {
     "title": "BeinSport 1",
     "category": "Sport",
     "icon": "icones/bein1.png",
     "description": "Chaîne sport en direct.",
     "sources": [
+      { "label": "Source H.265", "url": "http://016783.me/live/qMhP6682/N4RS2853/832067.m3u8" },
+      { "label": "Source FHD", "url": "http://016783.me/live/qMhP6682/N4RS2853/832068.m3u8" },
       { "label": "Source FHD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/1726822.m3u8" },
+      { "label": "Source FHD DNS", "url": "http://kmx-entry.com/live/HDTGMU/9RQ3AG/941417.m3u8" },
+      { "label": "Source HD", "url": "http://firstaru.pro:8080/live/Martinjac2025/Jacmartin2025/3255.m3u8" },
+      { "label": "Source HD", "url": "http://longsat.xyz/live/anasaboulkacem1/ancien44444/2823.m3u8" },
+      { "label": "Source HD", "url": "http://016783.me/live/qMhP6682/N4RS2853/832066.m3u8" },
       { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/130937.m3u8" },
       { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131362.m3u8" },
-      { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131363.m3u8" }
+      { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131363.m3u8" },
+      { "label": "Source HD DNS", "url": "http://kmx-entry.com/live/HDTGMU/9RQ3AG/941418.m3u8" },
+      { "label": "Source SD", "url": "http://longsat.xyz/live/anasaboulkacem1/ancien44444/2745.m3u8" },
+      { "label": "Source SD", "url": "http://016783.me/live/qMhP6682/N4RS2853/832065.m3u8" },
+      { "label": "Source SD DNS", "url": "http://kmx-entry.com/live/HDTGMU/9RQ3AG/941419.m3u8" }
     ]
   },
   {
