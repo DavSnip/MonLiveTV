@@ -1,23 +1,21 @@
 [
   {
-  "title": "Canal+",
-  "category": "Cinéma",
-  "icon": "icones/canal+.png",
-  "description": "Chaîne cinéma en direct.",
-  "sources": [
-    { "label": "Source FHD", "url": "http://mag.turbohdtv.com/live/MRUJKD/6SF9GJ/936869.m3u8" },
-    { "label": "Source FHD", "url": "http://line.turbohdtv.com/live/CDS6EH/W8CJ94/936869.m3u8" },
-    { "label": "Source FHD", "url": "http://016783.me/live/qMhP6682/N4RS2853/820858.m3u8" },
-    { "label": "Source FHD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/649232.m3u8" },
-    { "label": "Source FHD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/130830.m3u8" },
-    { "label": "Source HD", "url": "http://firstaru.pro:8080/live/Martinjac2025/Jacmartin2025/3240.m3u8" },
-    { "label": "Source HD", "url": "http://longsat.xyz/live/anasaboulkacem1/ancien44444/2852.m3u8" },
-    { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131204.m3u8" },
-    { "label": "Source SD", "url": "http://longsat.xyz/live/anasaboulkacem1/ancien44444/2570.m3u8" },
-    { "label": "Source SD", "url": "http://016783.me/live/qMhP6682/N4RS2853/831898.m3u8" },
-    { "label": "Source SD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131205.m3u8" }
-  ]
-},
+    "title": "Canal+",
+    "category": "Cinéma",
+    "icon": "icones/canal+.png",
+    "description": "Chaîne cinéma en direct.",
+    "sources": [
+      { "label": "Source FHD", "url": "http://mag.turbohdtv.com/live/MRUJKD/6SF9GJ/936869.m3u8" },
+      { "label": "Source FHD", "url": "http://line.turbohdtv.com/live/CDS6EH/W8CJ94/936869.m3u8" },
+      { "label": "Source FHD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/649232.m3u8" },
+      { "label": "Source FHD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/130830.m3u8" },
+      { "label": "Source HD", "url": "http://firstaru.pro:8080/live/Martinjac2025/Jacmartin2025/3240.m3u8" },
+      { "label": "Source HD", "url": "http://longsat.xyz/live/anasaboulkacem1/ancien44444/2852.m3u8" },
+      { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131204.m3u8" },
+      { "label": "Source SD", "url": "http://longsat.xyz/live/anasaboulkacem1/ancien44444/2570.m3u8" },
+      { "label": "Source SD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131205.m3u8" }
+    ]
+  },
   {
     "title": "ToonBox",
     "category": "Jeunesse",
@@ -734,26 +732,21 @@
       { "label": "Source SD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131044.m3u8" }
     ]
   },
- {
+  {
     "title": "TF1",
     "category": "Généraliste",
     "icon": "icones/tf1.png",
     "description": "Chaîne généraliste en direct.",
     "sources": [
-      { "label": "Source UHD", "url": "http://016783.me/live/qMhP6682/N4RS2853/1149251.m3u8" },
-      { "label": "Source UHD", "url": "http://016783.me/live/qMhP6682/N4RS2853/1149250.m3u8" },
       { "label": "Source FHD", "url": "http://longsat.xyz/live/anasaboulkacem1/ancien44444/2281.m3u8" },
-      { "label": "Source FHD", "url": "http://016783.me/live/qMhP6682/N4RS2853/820880.m3u8" },
       { "label": "Source FHD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/1724786.m3u8" },
       { "label": "Source FHD DNS", "url": "http://kmx-entry.com/live/HDTGMU/9RQ3AG/936753.m3u8" },
       { "label": "Source HD", "url": "http://iptv1.kavkom.tv:8000/live/PXbS9iEYJa/CosTu6VGMy/18238.m3u8" },
-      { "label": "Source HD", "url": "http://016783.me/live/qMhP6682/N4RS2853/831997.m3u8" },
       { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/649231.m3u8" },
       { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/130803.m3u8" },
       { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131033.m3u8" },
       { "label": "Source HD DNS", "url": "http://kmx-entry.com/live/HDTGMU/9RQ3AG/936754.m3u8" },
       { "label": "Source SD", "url": "http://longsat.xyz/live/anasaboulkacem1/ancien44444/187033.m3u8" },
-      { "label": "Source SD", "url": "http://016783.me/live/qMhP6682/N4RS2853/831935.m3u8" },
       { "label": "Source SD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131034.m3u8" },
       { "label": "Source SD DNS", "url": "http://kmx-entry.com/live/HDTGMU/9RQ3AG/936755.m3u8" }
     ]
@@ -815,7 +808,6 @@
       { "label": "Source HD", "url": "http://firstaru.pro:8080/live/Martinjac2025/Jacmartin2025/3286.m3u8" },
       { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131323.m3u8" },
       { "label": "Source HD DNS", "url": "http://kmx-entry.com/live/HDTGMU/9RQ3AG/941713.m3u8" },
-      { "label": "Source SD", "url": "http://016783.me/live/qMhP6682/N4RS2853/832168.m3u8" },
       { "label": "Source SD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131324.m3u8" },
       { "label": "Source SD DNS", "url": "http://kmx-entry.com/live/HDTGMU/9RQ3AG/941714.m3u8" }
     ]
@@ -971,21 +963,11 @@
     "description": "Chaîne jeunesse en direct.",
     "sources": [
       { "label": "Source FHD", "url": "http://line.turbohdtv.com/live/CDS6EH/W8CJ94/941695.m3u8" },
-      { "label": "Source FHD", "url": "http://tv.ipcover.lol:8080/live/SDE4Mdq5JRRR/mEySA6rnekz3/31718.m3u8" },
-      { "label": "Source FHD", "url": "http://76376432.xyz:8080/live/xfaLcUnXRA5Z/Yzv8QzucEfz9/233.m3u8" },
-      { "label": "Source FHD", "url": "http://016783.me/live/qMhP6682/N4RS2853/832166.m3u8" },
       { "label": "Source FHD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/130983.m3u8" },
       { "label": "Source HD", "url": "http://line.turbohdtv.com/live/CDS6EH/W8CJ94/941696.m3u8" },
-      { "label": "Source HD", "url": "http://smarthead.getpoison.com:8080/live/GoncaloMendes2023/01122023GM/307821.m3u8" },
-      { "label": "Source HD", "url": "http://tv.ipcover.lol:8080/live/SDE4Mdq5JRRR/mEySA6rnekz3/233.m3u8" },
       { "label": "Source HD", "url": "http://longsat.xyz/live/anasaboulkacem1/ancien44444/2806.m3u8" },
-      { "label": "Source HD", "url": "http://76376432.xyz:8080/live/xfaLcUnXRA5Z/Yzv8QzucEfz9/233.m3u8" },
-      { "label": "Source HD", "url": "http://016783.me/live/qMhP6682/N4RS2853/832165.m3u8" },
       { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131313.m3u8" },
-      { "label": "Source SD", "url": "http://tv.ipcover.lol:8080/live/SDE4Mdq5JRRR/mEySA6rnekz3/138236.m3u8" },
       { "label": "Source SD", "url": "http://longsat.xyz/live/anasaboulkacem1/ancien44444/2514.m3u8" },
-      { "label": "Source SD", "url": "http://76376432.xyz:8080/live/xfaLcUnXRA5Z/Yzv8QzucEfz9/138236.m3u8" },
-      { "label": "Source SD", "url": "http://016783.me/live/qMhP6682/N4RS2853/832164.m3u8" },
       { "label": "Source SD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131314.m3u8" }
     ]
   },
@@ -1011,23 +993,18 @@
       { "label": "Source SD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131328.m3u8" }
     ]
   },
- {
+  {
     "title": "Ligue1+ 1",
     "category": "Sport",
     "icon": "icones/ligue1+.png",
     "description": "Chaîne sport en direct.",
     "sources": [
       { "label": "Source FHD", "url": "http://mag.turbohdtv.com/live/MRUJKD/6SF9GJ/1258813.m3u8" },
-      { "label": "Source FHD EVENT", "url": "http://tv.ipcover.lol:8080/live/SDE4Mdq5JRRR/mEySA6rnekz3/470065.m3u8" },
-      { "label": "Source FHD EVENT", "url": "http://76376432.xyz:8080/live/xfaLcUnXRA5Z/Yzv8QzucEfz9/470065.m3u8" },
       { "label": "Source FHD DNS", "url": "http://kmx-entry.com/live/HDTGMU/9RQ3AG/1258813.m3u8" },
       { "label": "Source HD", "url": "http://longsat.xyz/live/anasaboulkacem1/ancien44444/120701.m3u8" },
       { "label": "Source HD", "url": "http://112911.vip:7355/live/31554314015048772/U09ZEDdu%406X%21PeD/283313.m3u8" },
       { "label": "Source HD", "url": "http://mag.turbohdtv.com/live/MRUJKD/6SF9GJ/1258814.m3u8" },
-      { "label": "Source HD EVENT", "url": "http://tv.ipcover.lol:8080/live/SDE4Mdq5JRRR/mEySA6rnekz3/470096.m3u8" },
-      { "label": "Source HD EVENT", "url": "http://76376432.xyz:8080/live/xfaLcUnXRA5Z/Yzv8QzucEfz9/470096.m3u8" },
       { "label": "Source HD EVENT", "url": "http://mag.turbohdtv.com/live/MRUJKD/6SF9GJ/1258786.m3u8" },
-      { "label": "Source HD EVENT", "url": "http://76376432.xyz:8080/live/xfaLcUnXRA5Z/Yzv8QzucEfz9/470066.m3u8" },
       { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/1441888.m3u8" },
       { "label": "Source HD DNS", "url": "http://kmx-entry.com/live/HDTGMU/9RQ3AG/1258786.m3u8" },
       { "label": "Source HD DNS", "url": "http://kmx-entry.com/live/HDTGMU/9RQ3AG/1258814.m3u8" },
@@ -1124,25 +1101,21 @@
       { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/1441905.m3u8" }
     ]
   },
- {
+  {
     "title": "BeinSport 1",
     "category": "Sport",
     "icon": "icones/bein1.png",
     "description": "Chaîne sport en direct.",
     "sources": [
-      { "label": "Source H.265", "url": "http://016783.me/live/qMhP6682/N4RS2853/832067.m3u8" },
-      { "label": "Source FHD", "url": "http://016783.me/live/qMhP6682/N4RS2853/832068.m3u8" },
       { "label": "Source FHD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/1726822.m3u8" },
       { "label": "Source FHD DNS", "url": "http://kmx-entry.com/live/HDTGMU/9RQ3AG/941417.m3u8" },
       { "label": "Source HD", "url": "http://firstaru.pro:8080/live/Martinjac2025/Jacmartin2025/3255.m3u8" },
       { "label": "Source HD", "url": "http://longsat.xyz/live/anasaboulkacem1/ancien44444/2823.m3u8" },
-      { "label": "Source HD", "url": "http://016783.me/live/qMhP6682/N4RS2853/832066.m3u8" },
       { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/130937.m3u8" },
       { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131362.m3u8" },
       { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131363.m3u8" },
       { "label": "Source HD DNS", "url": "http://kmx-entry.com/live/HDTGMU/9RQ3AG/941418.m3u8" },
       { "label": "Source SD", "url": "http://longsat.xyz/live/anasaboulkacem1/ancien44444/2745.m3u8" },
-      { "label": "Source SD", "url": "http://016783.me/live/qMhP6682/N4RS2853/832065.m3u8" },
       { "label": "Source SD DNS", "url": "http://kmx-entry.com/live/HDTGMU/9RQ3AG/941419.m3u8" }
     ]
   },
@@ -1200,10 +1173,8 @@
     "sources": [
       { "label": "Source FHD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/670133.m3u8" },
       { "label": "Source FHD", "url": "http://line.turbohdtv.com/live/CDS6EH/W8CJ94/941405.m3u8" },
-      { "label": "Source FHD", "url": "http://016783.me/live/qMhP6682/N4RS2853/832105.m3u8" },
       { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/670132.m3u8" },
       { "label": "Source HD", "url": "http://line.turbohdtv.com/live/CDS6EH/W8CJ94/941406.m3u8" },
-      { "label": "Source HD", "url": "http://smarthead.getpoison.com:8080/live/GoncaloMendes2023/01122023GM/307790.m3u8" },
       { "label": "Source HD", "url": "http://longsat.xyz/live/anasaboulkacem1/ancien44444/2645.m3u8" },
       { "label": "Source SD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/670134.m3u8" },
       { "label": "Source SD", "url": "http://firstaru.pro:8080/live/Martinjac2025/Jacmartin2025/332210.m3u8" },
@@ -1218,13 +1189,7 @@
     "sources": [
       { "label": "Source FHD", "url": "http://line.turbohdtv.com/live/CDS6EH/W8CJ94/941408.m3u8" },
       { "label": "Source HD", "url": "http://line.turbohdtv.com/live/CDS6EH/W8CJ94/941409.m3u8" },
-      { "label": "Source HD", "url": "http://smarthead.getpoison.com:8080/live/GoncaloMendes2023/01122023GM/307720.m3u8" },
-      { "label": "Source HD", "url": "http://tv.ipcover.lol:8080/live/SDE4Mdq5JRRR/mEySA6rnekz3/470283.m3u8" },
-      { "label": "Source HD", "url": "http://tv.ipcover.lol:8080/live/SDE4Mdq5JRRR/mEySA6rnekz3/470304.m3u8" },
       { "label": "Source HD", "url": "http://longsat.xyz/live/anasaboulkacem1/ancien44444/2847.m3u8" },
-      { "label": "Source HD", "url": "http://76376432.xyz:8080/live/xfaLcUnXRA5Z/Yzv8QzucEfz9/470283.m3u8" },
-      { "label": "Source HD", "url": "http://76376432.xyz:8080/live/xfaLcUnXRA5Z/Yzv8QzucEfz9/470304.m3u8" },
-      { "label": "Source HD", "url": "http://016783.me/live/qMhP6682/N4RS2853/832102.m3u8" },
       { "label": "Source SD", "url": "http://firstaru.pro:8080/live/Martinjac2025/Jacmartin2025/3246.m3u8" },
       { "label": "Source SD", "url": "http://longsat.xyz/live/anasaboulkacem1/ancien44444/2565.m3u8" }
     ]
@@ -1235,19 +1200,10 @@
     "icon": "icones/c+sport360.png",
     "description": "Chaîne sport en direct.",
     "sources": [
-      { "label": "Source H.265", "url": "http://016783.me/live/qMhP6682/N4RS2853/832100.m3u8" },
       { "label": "Source FHD", "url": "http://line.turbohdtv.com/live/CDS6EH/W8CJ94/941411.m3u8" },
-      { "label": "Source FHD", "url": "http://tv.ipcover.lol:8080/live/SDE4Mdq5JRRR/mEySA6rnekz3/470300.m3u8" },
-      { "label": "Source FHD", "url": "http://76376432.xyz:8080/live/xfaLcUnXRA5Z/Yzv8QzucEfz9/470300.m3u8" },
-      { "label": "Source FHD", "url": "http://016783.me/live/qMhP6682/N4RS2853/832101.m3u8" },
       { "label": "Source HD", "url": "http://192.142.25.182/live/play/WkRSTU1rRkhSalpoTUhSeVlWWk9Xa2QxZEhwU1dFeEpPR1JTWWxWclFrZFJTRzUzVmpZMlpqQm9aejA9/249790" },
       { "label": "Source HD", "url": "http://line.turbohdtv.com/live/CDS6EH/W8CJ94/941412.m3u8" },
-      { "label": "Source HD", "url": "http://tv.ipcover.lol:8080/live/SDE4Mdq5JRRR/mEySA6rnekz3/470282.m3u8" },
-      { "label": "Source HD", "url": "http://tv.ipcover.lol:8080/live/SDE4Mdq5JRRR/mEySA6rnekz3/470303.m3u8" },
       { "label": "Source HD", "url": "http://longsat.xyz/live/anasaboulkacem1/ancien44444/2487.m3u8" },
-      { "label": "Source HD", "url": "http://76376432.xyz:8080/live/xfaLcUnXRA5Z/Yzv8QzucEfz9/470282.m3u8" },
-      { "label": "Source HD", "url": "http://76376432.xyz:8080/live/xfaLcUnXRA5Z/Yzv8QzucEfz9/470303.m3u8" },
-      { "label": "Source HD", "url": "http://016783.me/live/qMhP6682/N4RS2853/832099.m3u8" },
       { "label": "Source SD", "url": "http://192.142.25.182/live/play/WkRSTU1rRkhSalpoTUhSeVlWWk9Xa2QxZEhwU1dFeEpPR1JTWWxWclFrZFJTRzUzVmpZMlpqQm9aejA9/249790" },
       { "label": "Source SD", "url": "http://firstaru.pro:8080/live/Martinjac2025/Jacmartin2025/313754.m3u8" }
     ]
@@ -1363,26 +1319,16 @@
     "description": "Chaîne sport en direct.",
     "sources": []
   },
- {
+  {
     "title": "SyFy",
     "category": "Divertissement",
     "icon": "icones/syfy.png",
     "description": "Chaîne divertissement en direct.",
     "sources": [
-      { "label": "Source FHD", "url": "http://tv.ipcover.lol:8080/live/SDE4Mdq5JRRR/mEySA6rnekz3/59.m3u8" },
-      { "label": "Source FHD", "url": "http://76376432.xyz:8080/live/xfaLcUnXRA5Z/Yzv8QzucEfz9/59.m3u8" },
-      { "label": "Source FHD", "url": "http://016783.me/live/qMhP6682/N4RS2853/820820.m3u8" },
       { "label": "Source FHD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/130820.m3u8" },
       { "label": "Source HD", "url": "http://line.turbohdtv.com/live/CDS6EH/W8CJ94/936909.m3u8" },
-      { "label": "Source HD", "url": "http://smarthead.getpoison.com:8080/live/GoncaloMendes2023/01122023GM/307755.m3u8" },
-      { "label": "Source HD", "url": "http://tv.ipcover.lol:8080/live/SDE4Mdq5JRRR/mEySA6rnekz3/58.m3u8" },
-      { "label": "Source HD", "url": "http://76376432.xyz:8080/live/xfaLcUnXRA5Z/Yzv8QzucEfz9/58.m3u8" },
       { "label": "Source HD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131067.m3u8" },
-      { "label": "Source SD", "url": "http://203.76.253.100/live/290113/24475A/131068.m3u8" },
       { "label": "Source SD", "url": "http://line.turbohdtv.com/live/CDS6EH/W8CJ94/936910.m3u8" },
-      { "label": "Source SD", "url": "http://tv.ipcover.lol:8080/live/SDE4Mdq5JRRR/mEySA6rnekz3/138151.m3u8" },
-      { "label": "Source SD", "url": "http://76376432.xyz:8080/live/xfaLcUnXRA5Z/Yzv8QzucEfz9/138151.m3u8" },
-      { "label": "Source SD", "url": "http://016783.me/live/qMhP6682/N4RS2853/831901.m3u8" },
       { "label": "Source SD DNS", "url": "http://line.iptv-4k.cc/live/4F1443/C3C243/131068.m3u8" }
     ]
   },
