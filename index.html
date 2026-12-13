@@ -1375,17 +1375,7 @@
 
     <section class="controls">
       <div class="search-wrapper">
-<input
-    id="searchInput"
-    class="search-box"
-    type="text"
-    placeholder="Rechercher une chaîne, un thème..."
-    autocomplete="off"
-    autocorrect="off"
-    autocapitalize="off"
-    spellcheck="false"
-    inputmode="text"
->
+        <input id="searchInput" class="search-box" type="search" placeholder="Rechercher une chaîne, un thème...">
         <button id="clearSearchBtn" class="clear-search-btn" type="button" title="Effacer la recherche" aria-label="Effacer la recherche">✕</button>
       </div>
     </section>
@@ -1651,7 +1641,9 @@
           throw new Error("Le contenu de videos.json doit être une liste [ ... ]");
         }
         if (catalogGeneration !== generation || accountUser?.id !== uid || !accountReady || recovery) return;
-        videos = data;
+        videos = data.map(video => isToonBox(video) && Array.isArray(video.sources)
+          ? { ...video, sources: video.sources.map(source => ({ ...source, label: normalizeToonLabel(source.label) })) }
+          : video);
         cleanupObsoleteStorage();
         buildDynamicCategories();
         renderHomeRows();
@@ -1916,10 +1908,92 @@
       }
     }
 
+    // Navigation spécifique à ToonBox, sans modifier les autres chaînes.
+    function isToonBox(video) {
+      return String(video?.title || "").trim().toLowerCase() === "toonbox";
+    }
+
+    function toonName(label) {
+      const name = String(label || "").replace(/\s+(?:(?:4K|UHD|HEVC|H\.265|FHD|HD|SD|DNS|EVENT|NORMALE)\s*)+$/i, "").trim();
+      const key = name.toLowerCase().replace(/[’']/g, " ").replace(/\s+/g, " ").trim();
+      if (/^(?:la )?pat patrouille$/.test(key)) return "Pat'Patrouille";
+      if (key === "quoi de neuf scooby-doo?") return "Quoi de neuf Scooby-Doo ?";
+      if (key === "tmnt: les tortues ninja") return "TMNT : Les Tortues Ninja";
+      return name;
+    }
+
+    function normalizeToonLabel(label) {
+      const suffix = String(label || "").match(/\s+(?:(?:4K|UHD|HEVC|H\.265|FHD|HD|SD|DNS|EVENT|NORMALE)\s*)+$/i);
+      return toonName(label) + (suffix ? " " + suffix[0].trim().toUpperCase() : "");
+    }
+
+    function openToonMenu(video, cartoon = "") {
+      const subtitle = sourceModal.querySelector(".modal-subtitle");
+      modalTitle.textContent = cartoon || video.title;
+      subtitle.textContent = cartoon ? "Choisissez une qualité et une source :" : "Choisissez votre dessin animé :";
+      modalSourceList.replaceChildren();
+      const groups = new Map();
+      for (const source of video.sources || []) {
+        const name = toonName(source.label);
+        if (!groups.has(name)) groups.set(name, []);
+        groups.get(name).push(source);
+      }
+      const button = (label, action, parent = modalSourceList) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "source-sub-btn";
+        btn.textContent = label;
+        btn.addEventListener("click", action);
+        parent.appendChild(btn);
+        return btn;
+      };
+      if (!cartoon || !groups.has(cartoon)) {
+        [...groups.keys()].sort((a,b) => a.localeCompare(b,"fr",{sensitivity:"base"})).forEach(name => {
+          button(name + "  ›", () => openToonMenu(video, name));
+        });
+      } else {
+        button("← Retour aux dessins animés", () => openToonMenu(video));
+        const qualities = new Map();
+        for (const source of groups.get(cartoon)) {
+          const q = getQualityCategory(source.label);
+          const kind = /\bDNS\b/i.test(source.label) ? "DNS" : /\bEVENT\b/i.test(source.label) ? "EVENT" : "Normale";
+          const key = q + " " + kind;
+          if (!qualities.has(key)) qualities.set(key, []);
+          qualities.get(key).push(source);
+        }
+        for (const [quality, sources] of qualities) {
+          const group = document.createElement("div");
+          group.className = "quality-group";
+          const header = button(quality + " (" + sources.length + ")  ›", () => {
+            const expanded = group.classList.contains("expanded");
+            modalSourceList.querySelectorAll(".quality-group").forEach(g => g.classList.remove("expanded"));
+            if (!expanded) group.classList.add("expanded");
+          }, group);
+          header.className = "quality-header";
+          const list = document.createElement("div");
+          list.className = "quality-sources";
+          sources.forEach((source, i) => button("▶ Source " + (i + 1), () => {
+            closeSourceModal(false);
+            openPlayerModal(source.url, source.label, video);
+          }, list));
+          group.appendChild(list);
+          modalSourceList.appendChild(group);
+        }
+      }
+      sourceModal.classList.add("show");
+      modalSourceList.scrollTop = 0;
+      (modalSourceList.querySelector("button") || modalSourceList).focus();
+    }
+
     function openSourceModal(video, preserveFocus = false) {
       if (!preserveFocus) {
         lastFocusedElement = document.activeElement;
       }
+      if (isToonBox(video)) {
+        openToonMenu(video, preserveFocus ? toonName(pendingStream.label) : "");
+        return;
+      }
+      sourceModal.querySelector(".modal-subtitle").textContent = "Choisissez une source de lecture :";
       modalTitle.textContent = video.title || "Chaîne";
       modalSourceList.innerHTML = "";
 
