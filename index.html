@@ -1156,8 +1156,6 @@
       background: linear-gradient(135deg, #ea580c, #f59e0b);
     }
 
-    .player-btn-just { background: linear-gradient(135deg, #0f766e, #059669); }
-    .player-btn-vlc { background: linear-gradient(135deg, #881337, #be123c); }
     .player-btn > span:first-child { text-align: left; min-width: 0; }
     .player-description { display: block; font-size: 0.78rem; font-weight: 500; margin-top: 5px; }
     #playerModal .modal-content { overflow-y: auto; }
@@ -1286,15 +1284,8 @@
           <span>📺 Web Video Caster <span class="player-badge" id="wvcBadge" style="display:none;">Dernier utilisé</span><small class="player-description" id="toonWvcDescription">Optimisé pour la diffusion TV</small></span>
           <span>➔</span>
         </button>
-        <button class="player-btn player-btn-vlc" id="chooseVlcBtn" type="button">
-          <span>🎬 VLC Media Player <span class="player-badge" id="vlcBadge" style="display:none;">Dernier utilisé</span><small class="player-description">Lecteur vidéo polyvalent</small></span>
-          <span>➔</span>
-        </button>
-        <button class="player-btn player-btn-just" id="chooseJustBtn" type="button">
-          <span>▶️ Just Player <span class="player-badge" id="justBadge" style="display:none;">Dernier utilisé</span><small class="player-description">Optimisé pour Android &amp; Fire TV</small></span><span>➔</span>
-        </button>
         <button class="player-btn player-btn-castify" id="chooseCastifyBtn" type="button">
-          <span>📱 Castify <span class="player-badge" id="castifyBadge" style="display:none;">Dernier utilisé</span><small class="player-description">Optimisé et à utiliser sur Mobile &amp; Cast</small></span>
+          <span>📱 Castify <span class="player-badge" id="castifyBadge" style="display:none;">Dernier utilisé</span><small class="player-description">Optimisé et à utiliser sur Android &amp; Cast</small></span>
           <span>➔</span>
         </button>
         <button class="back-source-btn" id="backToSourcesBtn" type="button">← Retour aux sources</button>
@@ -1349,7 +1340,7 @@
         </div>
         <div>
           <h1>MonLiveTv</h1>
-          <p class="subtitle">Lecture avec Web Video Caster, VLC, Just Player ou Castify (optimisé et à utiliser sur Mobile &amp; Cast).</p>
+          <p class="subtitle">Lecture avec Web Video Caster ou Castify (optimisé et à utiliser sur Android &amp; Cast).</p>
         </div>
       </div>
 
@@ -1369,7 +1360,7 @@
           <span>DIRECT & STREAMING</span>
         </div>
         <h2>Vos flux optimisés</h2>
-        <p>Ajoutez vos chaînes préférées en favoris et choisissez votre lecteur : Web Video Caster, VLC, Just Player ou Castify (optimisé et à utiliser sur Mobile &amp; Cast).</p>
+        <p>Ajoutez vos chaînes préférées en favoris et choisissez votre lecteur : Web Video Caster ou Castify (optimisé et à utiliser sur Android &amp; Cast).</p>
         <div class="hero-actions">
           <button class="hero-btn" id="heroFavoritesBtn">★ Mes favoris</button>
         </div>
@@ -1485,10 +1476,6 @@
     const chooseCastifyBtn = document.getElementById("chooseCastifyBtn");
     const chooseWvcBtn = document.getElementById("chooseWvcBtn");
     const castifyBadge = document.getElementById("castifyBadge");
-    const chooseVlcBtn = document.getElementById("chooseVlcBtn");
-    const chooseJustBtn = document.getElementById("chooseJustBtn");
-    const justBadge = document.getElementById("justBadge");
-    const vlcBadge = document.getElementById("vlcBadge");
     const wvcBadge = document.getElementById("wvcBadge");
     const backToSourcesBtn = document.getElementById("backToSourcesBtn");
 
@@ -1497,7 +1484,7 @@
     let history = JSON.parse(localStorage.getItem("watchHistory") || "[]");
     let lastChannelSources = JSON.parse(localStorage.getItem("lastChannelSources") || "{}");
     let lastPlayer = normalizePlayer(localStorage.getItem("lastPlayer"));
-    function normalizePlayer(player) { return ["wvc", "vlc", "just", "castify"].includes(player) ? player : ""; }
+    function normalizePlayer(player) { return ["wvc", "castify"].includes(player) ? player : ""; }
     let pendingStream = { url: null, label: "", video: null };
 
     let selectedCategories = new Set();
@@ -1638,11 +1625,7 @@
     }
 
     function updateLastPlayerUI() {
-      chooseJustBtn.classList.toggle("last-used", lastPlayer === "just");
-      justBadge.style.display = lastPlayer === "just" ? "inline-block" : "none";
       chooseCastifyBtn.classList.toggle("last-used", lastPlayer === "castify");
-      chooseVlcBtn.classList.toggle("last-used", lastPlayer === "vlc");
-      vlcBadge.style.display = lastPlayer === "vlc" ? "inline-block" : "none";
       chooseWvcBtn.classList.toggle("last-used", lastPlayer === "wvc");
       castifyBadge.style.display = lastPlayer === "castify" ? "inline-block" : "none";
       wvcBadge.style.display = lastPlayer === "wvc" ? "inline-block" : "none";
@@ -2156,8 +2139,6 @@
       playerModalSubtitle.textContent = `Source : ${label} — Choisissez votre lecteur :`;
       const toonOnly = isToonBox(video);
       const wvcOnly = requiresWvc(video, url);
-      chooseVlcBtn.style.display = wvcOnly ? "none" : "";
-      chooseJustBtn.style.display = wvcOnly ? "none" : "";
       chooseCastifyBtn.style.display = wvcOnly ? "none" : "";
       playerModalSubtitle.style.color = wvcOnly ? "var(--primary)" : "";
       playerModalSubtitle.style.fontWeight = wvcOnly ? "700" : "";
@@ -2168,10 +2149,6 @@
 
       if (wvcOnly) {
         chooseWvcBtn.focus();
-      } else if (lastPlayer === "just") {
-        chooseJustBtn.focus();
-      } else if (lastPlayer === "vlc") {
-        chooseVlcBtn.focus();
       } else if (lastPlayer === "wvc") {
         chooseWvcBtn.focus();
       } else if (lastPlayer === "castify") {
@@ -2226,27 +2203,10 @@
       launchPlayer("wvc", url, video, label);
     });
 
-    chooseVlcBtn.addEventListener("click", () => {
-      const { url, label, video } = pendingStream;
-      closePlayerModal(false);
-      launchPlayer("vlc", url, video, label);
-    });
-
-    chooseJustBtn.addEventListener("click", () => {
-      const { url, label, video } = pendingStream;
-      closePlayerModal(false);
-      launchPlayer("just", url, video, label);
-    });
-
     function launchPlayer(player, url, video, label = "") {
       if (accountLoading || (accountUser && !accountReady)) { alert("Profil en cours de chargement ou indisponible."); return; }
       if (!url) return;
       if (requiresWvc(video, url)) player = "wvc";
-      if (player === "just" && !/android/i.test(navigator.userAgent) && currentPlatform.id !== "firetv") {
-        alert("Ce lecteur est prévu pour Android et Fire TV.");
-        return;
-      }
-
       lastPlayer = player;
       savePreference("lastPlayer", lastPlayer);
       updateLastPlayerUI();
@@ -2258,32 +2218,6 @@
       const isIOS = /iphone|ipad|ipod/i.test(ua);
       const cleanUrl = url.replace(/^https?:\/\//, "");
       const scheme = url.startsWith("https") ? "https" : "http";
-
-      if (player === "just") {
-        const packageName = "com.brouken.player";
-        window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};action=android.intent.action.VIEW;type=video/*;package=${packageName};end`;
-        return;
-      }
-
-      if (player === "vlc") {
-        if (isAndroid || currentPlatform.id === "firetv") {
-          window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};action=android.intent.action.VIEW;type=video/*;package=org.videolan.vlc;end`;
-        } else if (isIOS) {
-          window.location.href = `vlc-x-callback://x-callback-url/stream?url=${encodeURIComponent(url)}`;
-        } else {
-          // Sur ordinateur, une playlist permet l'ouverture dans VLC sans protocole personnalisé.
-          const playlist = new Blob(["#EXTM3U\n", url, "\n"], { type: "audio/x-mpegurl" });
-          const objectUrl = URL.createObjectURL(playlist);
-          const link = document.createElement("a");
-          link.href = objectUrl;
-          link.download = "MonLiveTv-VLC.m3u";
-          document.body.appendChild(link);
-          link.click();
-          link.remove();
-          setTimeout(() => URL.revokeObjectURL(objectUrl), 30000);
-        }
-        return;
-      }
 
       if (player === "castify") {
         if (isAndroid) {
