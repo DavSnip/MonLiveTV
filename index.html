@@ -1281,7 +1281,7 @@
       <p class="modal-subtitle" id="playerModalSubtitle">Choisissez votre application de lecture :</p>
       <div class="player-choice-list">
         <button class="player-btn player-btn-wvc" id="chooseWvcBtn" type="button">
-          <span>📺 Web Video Caster <span class="player-badge" id="wvcBadge" style="display:none;">Dernier utilisé</span><small class="player-description" id="toonWvcDescription">Optimisé pour la diffusion TV</small></span>
+          <span>📺 Web Video Caster <span class="player-badge" id="wvcBadge" style="display:none;">Dernier utilisé</span><small class="player-description">Optimisé pour la diffusion TV</small></span>
           <span>➔</span>
         </button>
         <button class="player-btn player-btn-castify" id="chooseCastifyBtn" type="button">
@@ -1925,20 +1925,11 @@
     }
 
     // Navigation spécifique à ToonBox, sans modifier les autres chaînes.
-    const TOONBOX_PLAYER_NOTICE = "Seul Web Video Caster est optimisé et compatible avec cette chaîne.";
 
     function isToonBox(video) {
       return String(video?.title || "").trim().toLowerCase() === "toonbox";
     }
 
-    const SCREEN_PLAYER_NOTICE = "Seul Web Video Caster est optimisé et compatible avec cette source.";
-    function isScreenSource(url) {
-      try {
-        const host = new URL(url).hostname.toLowerCase().replace(/\.$/, "");
-        return host === "1screen1.com" || host.endsWith(".1screen1.com");
-      } catch { return false; }
-    }
-    function requiresWvc(video, url) { return isToonBox(video) || isScreenSource(url); }
 
     function toonName(label) {
       const name = String(label || "").replace(/\s+(?:(?:4K|UHD|HEVC|H\.265|FHD|HD|SD|DNS|EVENT|NORMALE)\s*)+$/i, "").trim();
@@ -1957,7 +1948,7 @@
     function openToonMenu(video, cartoon = "") {
       const subtitle = sourceModal.querySelector(".modal-subtitle");
       modalTitle.textContent = cartoon || video.title;
-      subtitle.textContent = (cartoon ? "Choisissez une qualité et une source :" : "Choisissez votre dessin animé :") + " — " + TOONBOX_PLAYER_NOTICE;
+      subtitle.textContent = (cartoon ? "Choisissez une qualité et une source :" : "Choisissez votre dessin animé :");
       modalSourceList.replaceChildren();
       const groups = new Map();
       for (const source of video.sources || []) {
@@ -2137,19 +2128,10 @@
       playerModalTitle.textContent = video.title || "Ouvrir le flux";
       platformBadge.textContent = currentPlatform.label;
       playerModalSubtitle.textContent = `Source : ${label} — Choisissez votre lecteur :`;
-      const toonOnly = isToonBox(video);
-      const wvcOnly = requiresWvc(video, url);
-      chooseCastifyBtn.style.display = wvcOnly ? "none" : "";
-      playerModalSubtitle.style.color = wvcOnly ? "var(--primary)" : "";
-      playerModalSubtitle.style.fontWeight = wvcOnly ? "700" : "";
-      if (wvcOnly) playerModalSubtitle.textContent = `Source : ${label} — ⓘ ${toonOnly ? TOONBOX_PLAYER_NOTICE : SCREEN_PLAYER_NOTICE}`;
-      document.getElementById("toonWvcDescription").textContent = toonOnly ? "Optimisé pour la diffusion TV — Lecteur compatible avec ToonBox" : "Optimisé pour la diffusion TV";
       updateLastPlayerUI();
       playerModal.classList.add("show");
 
-      if (wvcOnly) {
-        chooseWvcBtn.focus();
-      } else if (lastPlayer === "wvc") {
+      if (lastPlayer === "wvc") {
         chooseWvcBtn.focus();
       } else if (lastPlayer === "castify") {
         chooseCastifyBtn.focus();
@@ -2206,7 +2188,6 @@
     function launchPlayer(player, url, video, label = "") {
       if (accountLoading || (accountUser && !accountReady)) { alert("Profil en cours de chargement ou indisponible."); return; }
       if (!url) return;
-      if (requiresWvc(video, url)) player = "wvc";
       lastPlayer = player;
       savePreference("lastPlayer", lastPlayer);
       updateLastPlayerUI();
@@ -2282,7 +2263,6 @@
           ${typeSummaryHtml}
           <h3>${safeTitle}</h3>
           <p>${safeDescription}</p>
-          ${isToonBox(video) ? `<div style="color:var(--primary);font-size:0.85rem;font-weight:700;line-height:1.5;margin-bottom:12px;">ⓘ ${escapeHtml(TOONBOX_PLAYER_NOTICE)}</div>` : ""}
           <div class="card-actions">
             ${validSavedSource
               ? `<button class="resume-direct-btn" type="button" title="Relancer ${escapeAttr(validSavedSource.label)}">▶ Relancer (${escapeHtml(validSavedSource.label)})</button>
