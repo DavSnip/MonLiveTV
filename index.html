@@ -1282,7 +1282,7 @@
       <p class="modal-subtitle" id="playerModalSubtitle">Choisissez votre application de lecture :</p>
       <div class="player-choice-list">
         <button class="player-btn player-btn-wvc" id="chooseWvcBtn" type="button">
-          <span>📺 Web Video Caster <span class="player-badge" id="wvcBadge" style="display:none;">Dernier utilisé</span></span>
+          <span>📺 Web Video Caster <span class="player-badge" id="wvcBadge" style="display:none;">Dernier utilisé</span><small class="player-description" id="toonWvcDescription" style="display:none;">Lecteur compatible avec ToonBox</small></span>
           <span>➔</span>
         </button>
         <button class="player-btn player-btn-vlc" id="chooseVlcBtn" type="button">
@@ -1933,6 +1933,8 @@
     }
 
     // Navigation spécifique à ToonBox, sans modifier les autres chaînes.
+    const TOONBOX_PLAYER_NOTICE = "Seul Web Video Caster est optimisé et compatible avec cette chaîne.";
+
     function isToonBox(video) {
       return String(video?.title || "").trim().toLowerCase() === "toonbox";
     }
@@ -1954,7 +1956,7 @@
     function openToonMenu(video, cartoon = "") {
       const subtitle = sourceModal.querySelector(".modal-subtitle");
       modalTitle.textContent = cartoon || video.title;
-      subtitle.textContent = cartoon ? "Choisissez une qualité et une source :" : "Choisissez votre dessin animé :";
+      subtitle.textContent = (cartoon ? "Choisissez une qualité et une source :" : "Choisissez votre dessin animé :") + " — " + TOONBOX_PLAYER_NOTICE;
       modalSourceList.replaceChildren();
       const groups = new Map();
       for (const source of video.sources || []) {
@@ -2134,10 +2136,17 @@
       playerModalTitle.textContent = video.title || "Ouvrir le flux";
       platformBadge.textContent = currentPlatform.label;
       playerModalSubtitle.textContent = `Source : ${label} — Choisissez votre lecteur :`;
+      const toonOnly = isToonBox(video);
+      chooseVlcBtn.style.display = toonOnly ? "none" : "";
+      chooseCastifyBtn.style.display = toonOnly ? "none" : "";
+      if (toonOnly) playerModalSubtitle.textContent = `Source : ${label} — ${TOONBOX_PLAYER_NOTICE}`;
+      document.getElementById("toonWvcDescription").style.display = toonOnly ? "block" : "none";
       updateLastPlayerUI();
       playerModal.classList.add("show");
 
-      if (lastPlayer === "vlc") {
+      if (toonOnly) {
+        chooseWvcBtn.focus();
+      } else if (lastPlayer === "vlc") {
         chooseVlcBtn.focus();
       } else if (lastPlayer === "wvc") {
         chooseWvcBtn.focus();
@@ -2202,6 +2211,7 @@
     function launchPlayer(player, url, video, label = "") {
       if (accountLoading || (accountUser && !accountReady)) { alert("Profil en cours de chargement ou indisponible."); return; }
       if (!url) return;
+      if (isToonBox(video)) player = "wvc";
 
       lastPlayer = player;
       savePreference("lastPlayer", lastPlayer);
@@ -2298,6 +2308,7 @@
           ${typeSummaryHtml}
           <h3>${safeTitle}</h3>
           <p>${safeDescription}</p>
+          ${isToonBox(video) ? `<div style="color:var(--primary);font-size:0.85rem;font-weight:700;line-height:1.5;margin-bottom:12px;">ⓘ ${escapeHtml(TOONBOX_PLAYER_NOTICE)}</div>` : ""}
           <div class="card-actions">
             ${validSavedSource
               ? `<button class="resume-direct-btn" type="button" title="Relancer ${escapeAttr(validSavedSource.label)}">▶ Relancer (${escapeHtml(validSavedSource.label)})</button>
