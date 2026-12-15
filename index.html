@@ -1157,7 +1157,6 @@
     }
 
     .player-btn-just { background: linear-gradient(135deg, #0f766e, #059669); }
-    .player-btn-mx { background: linear-gradient(135deg, #6d28d9, #9333ea); }
     .player-btn-vlc { background: linear-gradient(135deg, #881337, #be123c); }
     .player-btn > span:first-child { text-align: left; min-width: 0; }
     .player-description { display: block; font-size: 0.78rem; font-weight: 500; margin-top: 5px; }
@@ -1284,21 +1283,18 @@
       <p class="modal-subtitle" id="playerModalSubtitle">Choisissez votre application de lecture :</p>
       <div class="player-choice-list">
         <button class="player-btn player-btn-wvc" id="chooseWvcBtn" type="button">
-          <span>📺 Web Video Caster <span class="player-badge" id="wvcBadge" style="display:none;">Dernier utilisé</span><small class="player-description" id="toonWvcDescription" style="display:none;">Lecteur compatible avec ToonBox</small></span>
+          <span>📺 Web Video Caster <span class="player-badge" id="wvcBadge" style="display:none;">Dernier utilisé</span><small class="player-description" id="toonWvcDescription">Optimisé pour la diffusion TV</small></span>
           <span>➔</span>
         </button>
         <button class="player-btn player-btn-vlc" id="chooseVlcBtn" type="button">
-          <span>🎬 VLC Media Player <span class="player-badge" id="vlcBadge" style="display:none;">Dernier utilisé</span></span>
+          <span>🎬 VLC Media Player <span class="player-badge" id="vlcBadge" style="display:none;">Dernier utilisé</span><small class="player-description">Lecteur vidéo polyvalent</small></span>
           <span>➔</span>
         </button>
         <button class="player-btn player-btn-just" id="chooseJustBtn" type="button">
-          <span>▶️ Just Player <span class="player-badge" id="justBadge" style="display:none;">Dernier utilisé</span><small class="player-description">Android &amp; Fire TV — en test</small></span><span>➔</span>
-        </button>
-        <button class="player-btn player-btn-mx" id="chooseMxBtn" type="button">
-          <span>🎞️ MX Player <span class="player-badge" id="mxBadge" style="display:none;">Dernier utilisé</span><small class="player-description">Décodage matériel et logiciel — en test</small></span><span>➔</span>
+          <span>▶️ Just Player <span class="player-badge" id="justBadge" style="display:none;">Dernier utilisé</span><small class="player-description">Optimisé pour Android &amp; Fire TV</small></span><span>➔</span>
         </button>
         <button class="player-btn player-btn-castify" id="chooseCastifyBtn" type="button">
-          <span>📱 Castify <span class="player-badge" id="castifyBadge" style="display:none;">Dernier utilisé</span><small class="player-description">Optimisé et à utiliser sur mobile &amp; Cast</small></span>
+          <span>📱 Castify <span class="player-badge" id="castifyBadge" style="display:none;">Dernier utilisé</span><small class="player-description">Optimisé et à utiliser sur Android &amp; Cast</small></span>
           <span>➔</span>
         </button>
         <button class="back-source-btn" id="backToSourcesBtn" type="button">← Retour aux sources</button>
@@ -1353,7 +1349,7 @@
         </div>
         <div>
           <h1>MonLiveTv</h1>
-          <p class="subtitle">Lecture avec Web Video Caster, VLC, Just Player, MX Player ou Castify (optimisé et à utiliser sur mobile &amp; Cast).</p>
+          <p class="subtitle">Lecture avec Web Video Caster, VLC, Just Player ou Castify (optimisé et à utiliser sur Android &amp; Cast).</p>
         </div>
       </div>
 
@@ -1373,7 +1369,7 @@
           <span>DIRECT & STREAMING</span>
         </div>
         <h2>Vos flux optimisés</h2>
-        <p>Ajoutez vos chaînes préférées en favoris et choisissez votre lecteur : Web Video Caster, VLC, Just Player, MX Player ou Castify (optimisé et à utiliser sur mobile &amp; Cast).</p>
+        <p>Ajoutez vos chaînes préférées en favoris et choisissez votre lecteur : Web Video Caster, VLC, Just Player ou Castify (optimisé et à utiliser sur Android &amp; Cast).</p>
         <div class="hero-actions">
           <button class="hero-btn" id="heroFavoritesBtn">★ Mes favoris</button>
         </div>
@@ -1491,9 +1487,7 @@
     const castifyBadge = document.getElementById("castifyBadge");
     const chooseVlcBtn = document.getElementById("chooseVlcBtn");
     const chooseJustBtn = document.getElementById("chooseJustBtn");
-    const chooseMxBtn = document.getElementById("chooseMxBtn");
     const justBadge = document.getElementById("justBadge");
-    const mxBadge = document.getElementById("mxBadge");
     const vlcBadge = document.getElementById("vlcBadge");
     const wvcBadge = document.getElementById("wvcBadge");
     const backToSourcesBtn = document.getElementById("backToSourcesBtn");
@@ -1502,7 +1496,8 @@
     let favorites = JSON.parse(localStorage.getItem("favorites") || "[]");
     let history = JSON.parse(localStorage.getItem("watchHistory") || "[]");
     let lastChannelSources = JSON.parse(localStorage.getItem("lastChannelSources") || "{}");
-    let lastPlayer = localStorage.getItem("lastPlayer") || "";
+    let lastPlayer = normalizePlayer(localStorage.getItem("lastPlayer"));
+    function normalizePlayer(player) { return ["wvc", "vlc", "just", "castify"].includes(player) ? player : ""; }
     let pendingStream = { url: null, label: "", video: null };
 
     let selectedCategories = new Set();
@@ -1644,9 +1639,7 @@
 
     function updateLastPlayerUI() {
       chooseJustBtn.classList.toggle("last-used", lastPlayer === "just");
-      chooseMxBtn.classList.toggle("last-used", lastPlayer === "mx");
       justBadge.style.display = lastPlayer === "just" ? "inline-block" : "none";
-      mxBadge.style.display = lastPlayer === "mx" ? "inline-block" : "none";
       chooseCastifyBtn.classList.toggle("last-used", lastPlayer === "castify");
       chooseVlcBtn.classList.toggle("last-used", lastPlayer === "vlc");
       vlcBadge.style.display = lastPlayer === "vlc" ? "inline-block" : "none";
@@ -1949,7 +1942,7 @@
     }
 
     // Navigation spécifique à ToonBox, sans modifier les autres chaînes.
-    const TOONBOX_PLAYER_NOTICE = "Web Video Caster recommandé pour cette chaîne. Just Player et MX Player disponibles en test.";
+    const TOONBOX_PLAYER_NOTICE = "Seul Web Video Caster est optimisé et compatible avec cette chaîne.";
 
     function isToonBox(video) {
       return String(video?.title || "").trim().toLowerCase() === "toonbox";
@@ -2154,9 +2147,10 @@
       playerModalSubtitle.textContent = `Source : ${label} — Choisissez votre lecteur :`;
       const toonOnly = isToonBox(video);
       chooseVlcBtn.style.display = toonOnly ? "none" : "";
+      chooseJustBtn.style.display = toonOnly ? "none" : "";
       chooseCastifyBtn.style.display = toonOnly ? "none" : "";
       if (toonOnly) playerModalSubtitle.textContent = `Source : ${label} — ${TOONBOX_PLAYER_NOTICE}`;
-      document.getElementById("toonWvcDescription").style.display = toonOnly ? "block" : "none";
+      document.getElementById("toonWvcDescription").textContent = toonOnly ? "Optimisé pour la diffusion TV — Lecteur compatible avec ToonBox" : "Optimisé pour la diffusion TV";
       updateLastPlayerUI();
       playerModal.classList.add("show");
 
@@ -2164,8 +2158,6 @@
         chooseWvcBtn.focus();
       } else if (lastPlayer === "just") {
         chooseJustBtn.focus();
-      } else if (lastPlayer === "mx") {
-        chooseMxBtn.focus();
       } else if (lastPlayer === "vlc") {
         chooseVlcBtn.focus();
       } else if (lastPlayer === "wvc") {
@@ -2228,19 +2220,17 @@
       launchPlayer("vlc", url, video, label);
     });
 
-    for (const [button, player] of [[chooseJustBtn, "just"], [chooseMxBtn, "mx"]]) {
-      button.addEventListener("click", () => {
-        const { url, label, video } = pendingStream;
-        closePlayerModal(false);
-        launchPlayer(player, url, video, label);
-      });
-    }
+    chooseJustBtn.addEventListener("click", () => {
+      const { url, label, video } = pendingStream;
+      closePlayerModal(false);
+      launchPlayer("just", url, video, label);
+    });
 
     function launchPlayer(player, url, video, label = "") {
       if (accountLoading || (accountUser && !accountReady)) { alert("Profil en cours de chargement ou indisponible."); return; }
       if (!url) return;
-      if (isToonBox(video) && !["wvc", "just", "mx"].includes(player)) player = "wvc";
-      if (["just", "mx"].includes(player) && !/android/i.test(navigator.userAgent) && currentPlatform.id !== "firetv") {
+      if (isToonBox(video)) player = "wvc";
+      if (player === "just" && !/android/i.test(navigator.userAgent) && currentPlatform.id !== "firetv") {
         alert("Ce lecteur est prévu pour Android et Fire TV.");
         return;
       }
@@ -2257,8 +2247,8 @@
       const cleanUrl = url.replace(/^https?:\/\//, "");
       const scheme = url.startsWith("https") ? "https" : "http";
 
-      if (player === "just" || player === "mx") {
-        const packageName = player === "just" ? "com.brouken.player" : "com.mxtech.videoplayer.ad";
+      if (player === "just") {
+        const packageName = "com.brouken.player";
         window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};action=android.intent.action.VIEW;type=video/*;package=${packageName};end`;
         return;
       }
@@ -2653,7 +2643,7 @@
     function guestData(){return {favorites:JSON.parse(localStorage.getItem("favorites")||"[]"),watch_history:JSON.parse(localStorage.getItem("watchHistory")||"[]"),last_channel_sources:JSON.parse(localStorage.getItem("lastChannelSources")||"{}"),last_player:localStorage.getItem("lastPlayer")||"",theme:localStorage.getItem("theme")||"light"};}
     function applyProfile(p){
       favorites=Array.isArray(p.favorites)?p.favorites:[];history=Array.isArray(p.watch_history)?p.watch_history:[];
-      lastChannelSources=p.last_channel_sources||{};lastPlayer=p.last_player||"";
+      lastChannelSources=p.last_channel_sources||{};lastPlayer=normalizePlayer(p.last_player);
       body.classList.toggle("dark",p.theme==="dark");themeToggle.textContent=p.theme==="dark"?"☀️ Mode clair":"🌙 Mode sombre";
       updateLastPlayerUI();renderHomeRows();renderVideos();
     }
