@@ -1156,6 +1156,11 @@
       background: linear-gradient(135deg, #ea580c, #f59e0b);
     }
 
+    .player-btn-vlc { background: linear-gradient(135deg, #b45309, #ea580c); }
+    .player-btn > span:first-child { text-align: left; min-width: 0; }
+    .player-description { display: block; font-size: 0.78rem; font-weight: 500; margin-top: 5px; }
+    #playerModal .modal-content { overflow-y: auto; }
+
     .back-source-btn {
       width: 100%;
       border: 1px solid var(--border);
@@ -1277,11 +1282,15 @@
       <p class="modal-subtitle" id="playerModalSubtitle">Choisissez votre application de lecture :</p>
       <div class="player-choice-list">
         <button class="player-btn player-btn-castify" id="chooseCastifyBtn" type="button">
-          <span>📺 Castify <span class="player-badge" id="castifyBadge" style="display:none;">Dernier utilisé</span></span>
+          <span>📱 Castify <span class="player-badge" id="castifyBadge" style="display:none;">Dernier utilisé</span><small class="player-description">Optimisé mobile &amp; Cast</small></span>
           <span>➔</span>
         </button>
         <button class="player-btn player-btn-wvc" id="chooseWvcBtn" type="button">
-          <span>📡 Web Video Caster <span class="player-badge" id="wvcBadge" style="display:none;">Dernier utilisé</span></span>
+          <span>📺 Web Video Caster <span class="player-badge" id="wvcBadge" style="display:none;">Dernier utilisé</span></span>
+          <span>➔</span>
+        </button>
+        <button class="player-btn player-btn-vlc" id="chooseVlcBtn" type="button">
+          <span>🎬 VLC Media Player <span class="player-badge" id="vlcBadge" style="display:none;">Dernier utilisé</span></span>
           <span>➔</span>
         </button>
         <button class="back-source-btn" id="backToSourcesBtn" type="button">← Retour aux sources</button>
@@ -1336,7 +1345,7 @@
         </div>
         <div>
           <h1>MonLiveTv</h1>
-          <p class="subtitle">Lecture continue optimisée dans Castify et Web Video Caster.</p>
+          <p class="subtitle">Lecture avec Castify (optimisé mobile &amp; Cast), Web Video Caster ou VLC.</p>
         </div>
       </div>
 
@@ -1356,7 +1365,7 @@
           <span>DIRECT & STREAMING</span>
         </div>
         <h2>Vos flux optimisés</h2>
-        <p>Ajoutez vos chaînes préférées en favoris et basculez instantanément vers Castify ou Web Video Caster pour une lecture fluide sur votre écran.</p>
+        <p>Ajoutez vos chaînes préférées en favoris et basculez instantanément vers Castify (optimisé mobile &amp; Cast), Web Video Caster ou VLC Media Player.</p>
         <div class="hero-actions">
           <button class="hero-btn" id="heroFavoritesBtn">★ Mes favoris</button>
         </div>
@@ -1472,6 +1481,8 @@
     const chooseCastifyBtn = document.getElementById("chooseCastifyBtn");
     const chooseWvcBtn = document.getElementById("chooseWvcBtn");
     const castifyBadge = document.getElementById("castifyBadge");
+    const chooseVlcBtn = document.getElementById("chooseVlcBtn");
+    const vlcBadge = document.getElementById("vlcBadge");
     const wvcBadge = document.getElementById("wvcBadge");
     const backToSourcesBtn = document.getElementById("backToSourcesBtn");
 
@@ -1621,6 +1632,8 @@
 
     function updateLastPlayerUI() {
       chooseCastifyBtn.classList.toggle("last-used", lastPlayer === "castify");
+      chooseVlcBtn.classList.toggle("last-used", lastPlayer === "vlc");
+      vlcBadge.style.display = lastPlayer === "vlc" ? "inline-block" : "none";
       chooseWvcBtn.classList.toggle("last-used", lastPlayer === "wvc");
       castifyBadge.style.display = lastPlayer === "castify" ? "inline-block" : "none";
       wvcBadge.style.display = lastPlayer === "wvc" ? "inline-block" : "none";
@@ -2124,7 +2137,9 @@
       updateLastPlayerUI();
       playerModal.classList.add("show");
 
-      if (lastPlayer === "wvc") {
+      if (lastPlayer === "vlc") {
+        chooseVlcBtn.focus();
+      } else if (lastPlayer === "wvc") {
         chooseWvcBtn.focus();
       } else {
         chooseCastifyBtn.focus();
@@ -2176,6 +2191,12 @@
       launchPlayer("wvc", url, video, label);
     });
 
+    chooseVlcBtn.addEventListener("click", () => {
+      const { url, label, video } = pendingStream;
+      closePlayerModal(false);
+      launchPlayer("vlc", url, video, label);
+    });
+
     function launchPlayer(player, url, video, label = "") {
       if (accountLoading || (accountUser && !accountReady)) { alert("Profil en cours de chargement ou indisponible."); return; }
       if (!url) return;
@@ -2191,6 +2212,26 @@
       const isIOS = /iphone|ipad|ipod/i.test(ua);
       const cleanUrl = url.replace(/^https?:\/\//, "");
       const scheme = url.startsWith("https") ? "https" : "http";
+
+      if (player === "vlc") {
+        if (isAndroid || currentPlatform.id === "firetv") {
+          window.location.href = `intent://${cleanUrl}#Intent;scheme=${scheme};action=android.intent.action.VIEW;type=video/*;package=org.videolan.vlc;end`;
+        } else if (isIOS) {
+          window.location.href = `vlc-x-callback://x-callback-url/stream?url=${encodeURIComponent(url)}`;
+        } else {
+          // Sur ordinateur, une playlist permet l'ouverture dans VLC sans protocole personnalisé.
+          const playlist = new Blob(["#EXTM3U\n", url, "\n"], { type: "audio/x-mpegurl" });
+          const objectUrl = URL.createObjectURL(playlist);
+          const link = document.createElement("a");
+          link.href = objectUrl;
+          link.download = "MonLiveTv-VLC.m3u";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(objectUrl), 30000);
+        }
+        return;
+      }
 
       if (player === "castify") {
         if (isAndroid) {
