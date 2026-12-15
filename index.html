@@ -1156,7 +1156,7 @@
       background: linear-gradient(135deg, #ea580c, #f59e0b);
     }
 
-    .player-btn-vlc { background: linear-gradient(135deg, #b45309, #ea580c); }
+    .player-btn-vlc { background: linear-gradient(135deg, #881337, #be123c); }
     .player-btn > span:first-child { text-align: left; min-width: 0; }
     .player-description { display: block; font-size: 0.78rem; font-weight: 500; margin-top: 5px; }
     #playerModal .modal-content { overflow-y: auto; }
@@ -1281,16 +1281,16 @@
       <span class="platform-tag" id="platformBadge">Plateforme : Web</span>
       <p class="modal-subtitle" id="playerModalSubtitle">Choisissez votre application de lecture :</p>
       <div class="player-choice-list">
-        <button class="player-btn player-btn-castify" id="chooseCastifyBtn" type="button">
-          <span>📱 Castify <span class="player-badge" id="castifyBadge" style="display:none;">Dernier utilisé</span><small class="player-description">Optimisé mobile &amp; Cast</small></span>
-          <span>➔</span>
-        </button>
         <button class="player-btn player-btn-wvc" id="chooseWvcBtn" type="button">
           <span>📺 Web Video Caster <span class="player-badge" id="wvcBadge" style="display:none;">Dernier utilisé</span></span>
           <span>➔</span>
         </button>
         <button class="player-btn player-btn-vlc" id="chooseVlcBtn" type="button">
           <span>🎬 VLC Media Player <span class="player-badge" id="vlcBadge" style="display:none;">Dernier utilisé</span></span>
+          <span>➔</span>
+        </button>
+        <button class="player-btn player-btn-castify" id="chooseCastifyBtn" type="button">
+          <span>📱 Castify <span class="player-badge" id="castifyBadge" style="display:none;">Dernier utilisé</span><small class="player-description">Optimisé et à utiliser sur mobile &amp; Cast</small></span>
           <span>➔</span>
         </button>
         <button class="back-source-btn" id="backToSourcesBtn" type="button">← Retour aux sources</button>
@@ -1345,7 +1345,7 @@
         </div>
         <div>
           <h1>MonLiveTv</h1>
-          <p class="subtitle">Lecture avec Castify (optimisé mobile &amp; Cast), Web Video Caster ou VLC.</p>
+          <p class="subtitle">Lecture avec Castify (optimisé et à utiliser sur mobile &amp; Cast), Web Video Caster ou VLC.</p>
         </div>
       </div>
 
@@ -1365,7 +1365,7 @@
           <span>DIRECT & STREAMING</span>
         </div>
         <h2>Vos flux optimisés</h2>
-        <p>Ajoutez vos chaînes préférées en favoris et basculez instantanément vers Castify (optimisé mobile &amp; Cast), Web Video Caster ou VLC Media Player.</p>
+        <p>Ajoutez vos chaînes préférées en favoris et basculez instantanément vers Castify (optimisé et à utiliser sur mobile &amp; Cast), Web Video Caster ou VLC Media Player.</p>
         <div class="hero-actions">
           <button class="hero-btn" id="heroFavoritesBtn">★ Mes favoris</button>
         </div>
@@ -2141,8 +2141,10 @@
         chooseVlcBtn.focus();
       } else if (lastPlayer === "wvc") {
         chooseWvcBtn.focus();
-      } else {
+      } else if (lastPlayer === "castify") {
         chooseCastifyBtn.focus();
+      } else {
+        chooseWvcBtn.focus();
       }
     }
 
