@@ -1156,6 +1156,11 @@
       background: linear-gradient(135deg, #ea580c, #f59e0b);
     }
 
+    .player-btn-monlive {
+      background: linear-gradient(135deg, #10213c, #0e7490);
+      border: 1px solid rgba(103, 232, 249, 0.45);
+    }
+
     .player-btn > span:first-child { text-align: left; min-width: 0; }
     .player-description { display: block; font-size: 0.78rem; font-weight: 500; margin-top: 5px; }
     #playerModal .modal-content { overflow-y: auto; }
@@ -1280,6 +1285,10 @@
       <span class="platform-tag" id="platformBadge">Plateforme : Web</span>
       <p class="modal-subtitle" id="playerModalSubtitle">Choisissez votre application de lecture :</p>
       <div class="player-choice-list">
+        <button class="player-btn player-btn-monlive" id="chooseMonLiveBtn" type="button">
+          <span>▶️ MonLiveTv Player <span class="player-badge" id="monLiveBadge" style="display:none;">Dernier utilisé</span><small class="player-description">Lecteur intégré • Android et Fire TV</small></span>
+          <span>➔</span>
+        </button>
         <button class="player-btn player-btn-wvc" id="chooseWvcBtn" type="button">
           <span>📺 Web Video Caster <span class="player-badge" id="wvcBadge" style="display:none;">Dernier utilisé</span><small class="player-description">Optimisé pour la diffusion TV</small></span>
           <span>➔</span>
@@ -1340,7 +1349,7 @@
         </div>
         <div>
           <h1>MonLiveTv</h1>
-          <p class="subtitle">Lecture avec Web Video Caster ou Castify.</p>
+          <p class="subtitle">Lecture avec MonLiveTv Player, Web Video Caster ou Castify.</p>
         </div>
       </div>
 
@@ -1360,7 +1369,7 @@
           <span>DIRECT & STREAMING</span>
         </div>
         <h2>Vos flux optimisés</h2>
-        <p>Ajoutez vos chaînes préférées en favoris et choisissez votre lecteur : Web Video Caster ou Castify.</p>
+        <p>Ajoutez vos chaînes préférées en favoris et choisissez votre lecteur : MonLiveTv Player, Web Video Caster ou Castify.</p>
         <div class="hero-actions">
           <button class="hero-btn" id="heroFavoritesBtn">★ Mes favoris</button>
         </div>
@@ -1475,8 +1484,10 @@
     const closePlayerModalBtn = document.getElementById("closePlayerModalBtn");
     const chooseCastifyBtn = document.getElementById("chooseCastifyBtn");
     const chooseWvcBtn = document.getElementById("chooseWvcBtn");
+    const chooseMonLiveBtn = document.getElementById("chooseMonLiveBtn");
     const castifyBadge = document.getElementById("castifyBadge");
     const wvcBadge = document.getElementById("wvcBadge");
+    const monLiveBadge = document.getElementById("monLiveBadge");
     const backToSourcesBtn = document.getElementById("backToSourcesBtn");
 
     let started = false;
@@ -1484,7 +1495,7 @@
     let history = JSON.parse(localStorage.getItem("watchHistory") || "[]");
     let lastChannelSources = JSON.parse(localStorage.getItem("lastChannelSources") || "{}");
     let lastPlayer = normalizePlayer(localStorage.getItem("lastPlayer"));
-    function normalizePlayer(player) { return ["wvc", "castify"].includes(player) ? player : ""; }
+    function normalizePlayer(player) { return ["monlivetv", "wvc", "castify"].includes(player) ? player : ""; }
     let pendingStream = { url: null, label: "", video: null };
 
     let selectedCategories = new Set();
@@ -1625,8 +1636,10 @@
     }
 
     function updateLastPlayerUI() {
+      chooseMonLiveBtn.classList.toggle("last-used", lastPlayer === "monlivetv");
       chooseCastifyBtn.classList.toggle("last-used", lastPlayer === "castify");
       chooseWvcBtn.classList.toggle("last-used", lastPlayer === "wvc");
+      monLiveBadge.style.display = lastPlayer === "monlivetv" ? "inline-block" : "none";
       castifyBadge.style.display = lastPlayer === "castify" ? "inline-block" : "none";
       wvcBadge.style.display = lastPlayer === "wvc" ? "inline-block" : "none";
     }
@@ -2131,12 +2144,14 @@
       updateLastPlayerUI();
       playerModal.classList.add("show");
 
-      if (lastPlayer === "wvc") {
+      if (lastPlayer === "monlivetv") {
+        chooseMonLiveBtn.focus();
+      } else if (lastPlayer === "wvc") {
         chooseWvcBtn.focus();
       } else if (lastPlayer === "castify") {
         chooseCastifyBtn.focus();
       } else {
-        chooseWvcBtn.focus();
+        chooseMonLiveBtn.focus();
       }
     }
 
@@ -2173,6 +2188,12 @@
       if (videoToReopen) openSourceModal(videoToReopen, true);
     });
 
+    chooseMonLiveBtn.addEventListener("click", () => {
+      const { url, label, video } = pendingStream;
+      closePlayerModal(false);
+      launchPlayer("monlivetv", url, video, label);
+    });
+
     chooseCastifyBtn.addEventListener("click", () => {
       const { url, label, video } = pendingStream;
       closePlayerModal(false);
@@ -2188,15 +2209,27 @@
     function launchPlayer(player, url, video, label = "") {
       if (accountLoading || (accountUser && !accountReady)) { alert("Profil en cours de chargement ou indisponible."); return; }
       if (!url) return;
+
+      const ua = navigator.userAgent.toLowerCase();
+      const isAndroid = /android/i.test(ua) || currentPlatform.id === "firetv";
+      const isIOS = /iphone|ipad|ipod/i.test(ua);
+      if (player === "monlivetv" && !isAndroid) {
+        alert("MonLiveTv Player est disponible sur Android et Fire TV. Utilisez Web Video Caster ou Castify sur cet appareil.");
+        return;
+      }
+
       lastPlayer = player;
       savePreference("lastPlayer", lastPlayer);
       updateLastPlayerUI();
 
       if (video) addToHistory(video, { url, label });
 
-      const ua = navigator.userAgent.toLowerCase();
-      const isAndroid = /android/i.test(ua) || currentPlatform.id === "firetv";
-      const isIOS = /iphone|ipad|ipod/i.test(ua);
+      if (player === "monlivetv") {
+        const streamName = (video && video.title) || label || "Flux MonLiveTv";
+        window.location.href = `monlivetv://play?url=${encodeURIComponent(url)}&name=${encodeURIComponent(streamName)}`;
+        return;
+      }
+
       const cleanUrl = url.replace(/^https?:\/\//, "");
       const scheme = url.startsWith("https") ? "https" : "http";
 
